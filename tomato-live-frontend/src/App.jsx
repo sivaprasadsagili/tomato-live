@@ -7,6 +7,8 @@ import {
   Package, TrendingUp, LogOut, MapPin
 } from 'lucide-react'
 import './App.css'
+
+const API_BASE = (import.meta.env.VITE_API_URL || `${API_BASE}`).replace(/\\/$/, '')
 import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -204,7 +206,7 @@ useEffect(() => {
   setTrackingConnected(false)
 
   const eventSource = new EventSource(
-    `http://localhost:8080/api/orders/${encodeURIComponent(activeTrackingOrderId)}/track`
+    `${API_BASE}/api/orders/${encodeURIComponent(activeTrackingOrderId)}/track`
   )
 
   eventSource.addEventListener('order-update', (event) => {
@@ -234,7 +236,7 @@ async function loadPlans() {
     setLoadingPlans(true)
     setPlanError('')
 
-    const response = await fetch('http://localhost:8080/api/plans')
+    const response = await fetch(`${API_BASE}/api/plans`)
 
     if (!response.ok) {
       throw new Error('Failed to load plans')
@@ -253,7 +255,7 @@ async function loadSubscriptions() {
     setSubscriptionError('')
 
     const response = await fetch(
-      'http://localhost:8080/api/subscriptions'
+      `${API_BASE}/api/subscriptions`
     )
 
     if (!response.ok) {
@@ -274,7 +276,7 @@ async function loadKitchenTasks() {
     setKitchenError('')
 
     const response = await fetch(
-      'http://localhost:8080/api/kitchen'
+      `${API_BASE}/api/kitchen`
     )
 
     if (!response.ok) {
@@ -294,7 +296,7 @@ async function loadDeliveries() {
     setLoadingDeliveries(true)
     setDeliveryError('')
 
-    const response = await fetch('http://localhost:8080/api/deliveries')
+    const response = await fetch(`${API_BASE}/api/deliveries`)
 
     if (!response.ok) {
       throw new Error('Failed to load deliveries')
@@ -311,7 +313,7 @@ async function loadDeliveries() {
 
 async function loadPayments() {
   try {
-    const response = await fetch('http://localhost:8080/api/payments')
+    const response = await fetch(`${API_BASE}/api/payments`)
 
     if (!response.ok) {
       throw new Error('Failed to load payments')
@@ -346,7 +348,7 @@ async function deletePayment(id) {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/payments/${id}`,
+      `${API_BASE}/api/payments/${id}`,
       { method: 'DELETE' }
     )
 
@@ -369,8 +371,8 @@ async function savePayment(e) {
 
     const response = await fetch(
       isEditing
-        ? `http://localhost:8080/api/payments/${editingPaymentId}`
-        : 'http://localhost:8080/api/payments',
+        ? `${API_BASE}/api/payments/${editingPaymentId}`
+        : `${API_BASE}/api/payments`,
       {
         method: isEditing ? 'PUT' : 'POST',
         headers: {
@@ -411,8 +413,8 @@ async function saveDelivery(e) {
     setDeliveryError('')
 
     const url = editingDeliveryId
-      ? `http://localhost:8080/api/deliveries/${editingDeliveryId}`
-      : 'http://localhost:8080/api/deliveries'
+      ? `${API_BASE}/api/deliveries/${editingDeliveryId}`
+      : `${API_BASE}/api/deliveries`
 
     const response = await fetch(url, {
       method: editingDeliveryId ? 'PUT' : 'POST',
@@ -472,7 +474,7 @@ async function deleteDelivery(id) {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/deliveries/${id}`,
+      `${API_BASE}/api/deliveries/${id}`,
       { method: 'DELETE' }
     )
 
@@ -495,8 +497,8 @@ async function saveKitchenTask(e) {
 
     const response = await fetch(
       editingKitchenId
-        ? `http://localhost:8080/api/kitchen/${editingKitchenId}`
-        : 'http://localhost:8080/api/kitchen',
+        ? `${API_BASE}/api/kitchen/${editingKitchenId}`
+        : `${API_BASE}/api/kitchen`,
       {
         method: editingKitchenId ? 'PUT' : 'POST',
         headers: {
@@ -554,7 +556,7 @@ async function deleteKitchenTask(id) {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/kitchen/${id}`,
+      `${API_BASE}/api/kitchen/${id}`,
       { method: 'DELETE' }
     )
 
@@ -577,8 +579,8 @@ async function savePlan(e) {
 
     const response = await fetch(
       editingPlanId
-        ? `http://localhost:8080/api/plans/${editingPlanId}`
-        : 'http://localhost:8080/api/plans',
+        ? `${API_BASE}/api/plans/${editingPlanId}`
+        : `${API_BASE}/api/plans`,
       {
         method: editingPlanId ? 'PUT' : 'POST',
         headers: {
@@ -624,8 +626,8 @@ async function saveSubscription(e) {
 
     const response = await fetch(
       editingSubscriptionId
-        ? `http://localhost:8080/api/subscriptions/${editingSubscriptionId}`
-        : 'http://localhost:8080/api/subscriptions',
+        ? `${API_BASE}/api/subscriptions/${editingSubscriptionId}`
+        : `${API_BASE}/api/subscriptions`,
       {
         method: editingSubscriptionId ? 'PUT' : 'POST',
         headers: {
@@ -700,7 +702,7 @@ async function deleteSubscription(id) {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/subscriptions/${id}`,
+      `${API_BASE}/api/subscriptions/${id}`,
       { method: 'DELETE' }
     )
 
@@ -724,7 +726,7 @@ async function deletePlan(id) {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/plans/${id}`,
+      `${API_BASE}/api/plans/${id}`,
       { method: 'DELETE' }
     )
 
@@ -750,7 +752,7 @@ async function loadCustomers() {
     setLoadingCustomers(true)
     setCustomerError('')
 
-    const response = await fetch('http://localhost:8080/api/customers')
+    const response = await fetch(`${API_BASE}/api/customers`)
 
     if (!response.ok) {
       throw new Error('Failed to load customers')
@@ -773,8 +775,8 @@ async function saveCustomer(e) {
 
     const response = await fetch(
   editingCustomerId
-    ? `http://localhost:8080/api/customers/${editingCustomerId}`
-    : 'http://localhost:8080/api/customers',
+    ? `${API_BASE}/api/customers/${editingCustomerId}`
+    : `${API_BASE}/api/customers`,
   {
     method: editingCustomerId ? 'PUT' : 'POST',
       headers: {
@@ -827,7 +829,7 @@ async function deleteCustomer(id) {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/customers/${id}`,
+      `${API_BASE}/api/customers/${id}`,
       { method: 'DELETE' }
     )
 
