@@ -10,16 +10,19 @@ A full-stack application for managing tiffin subscriptions, kitchen operations, 
 
 > A public demo link will be added after deployment and end-to-end testing.
 
-## Admin Dashboard Preview
+## Application Screenshots
 
-Screenshots will be added after capturing the running application.
+The following screenshots show the Tomato Live admin dashboard and its application modules.
 
-Planned screenshots:
-- Dashboard overview
-- Customer and subscription management
-- Kitchen and delivery operations
-- Payments and reports
-- Live order tracking
+| Screenshots | Screenshots |
+|---|---|
+| ![dashboard.png.png](docs/screenshots/dashboard.png.png) | ![dashboard1.png.png](docs/screenshots/dashboard1.png.png) |
+| ![dashboard2.png.png](docs/screenshots/dashboard2.png.png) | ![dashboard3.png.png](docs/screenshots/dashboard3.png.png) |
+| ![dashboard4.png.png](docs/screenshots/dashboard4.png.png) | ![dashboard6.png.png](docs/screenshots/dashboard6.png.png) |
+| ![dashboard7.png.png](docs/screenshots/dashboard7.png.png) | ![dashboard8.png.png](docs/screenshots/dashboard8.png.png) |
+| ![dashboard9.png.png](docs/screenshots/dashboard9.png.png) | ![dashboard10.png.png](docs/screenshots/dashboard10.png.png) |
+| ![dashboard11.png.png](docs/screenshots/dashboard11.png.png) | ![dashboard12.png.png](docs/screenshots/dashboard12.png.png) |
+| ![dashboard13.png.png](docs/screenshots/dashboard13.png.png) | ![dashboard14.png.png](docs/screenshots/dashboard14.png.png) |
 
 ## Project Overview
 
