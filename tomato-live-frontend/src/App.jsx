@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 import './App.css'
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\\/$/, '')
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '')
 import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
