@@ -1,44 +1,193 @@
-# Tomato Live
+# Tomato Live – Food Delivery & Tiffin Management System
 
-A full-stack food delivery and tiffin management application.
+A full-stack application for managing tiffin subscriptions, kitchen operations, food deliveries, payments, and real-time rider tracking.
+
+## Live Demo
+
+**Frontend:** Not deployed yet  
+**Backend API:** Not deployed yet  
+**API Documentation:** Available locally at `http://localhost:8080/swagger-ui/index.html`
+
+> A public demo link will be added after deployment and end-to-end testing.
+
+## Admin Dashboard Preview
+
+Screenshots will be added after capturing the running application.
+
+Planned screenshots:
+- Dashboard overview
+- Customer and subscription management
+- Kitchen and delivery operations
+- Payments and reports
+- Live order tracking
+
+## Project Overview
+
+Tomato Live provides an administrative workspace for day-to-day tiffin and food-delivery operations. It brings customer records, meal plans, subscriptions, kitchen preparation, delivery assignments, payment records, and rider location tracking into one application.
+
+## Main Features
+
+### Admin Dashboard
+- Operational summary cards
+- Delivery and payment summaries
+- Reports and revenue overview
+
+### Customer & Subscription Management
+- Create, view, update, and delete customer records
+- Manage tiffin plans
+- Track customer subscriptions and subscription status
+
+### Kitchen & Delivery Operations
+- Create and manage kitchen tasks
+- Track meal preparation status and quantities
+- Assign delivery tasks and manage delivery status
+
+### Payments
+- Record customer payments
+- Track payment methods and statuses
+- View payment summaries and recorded revenue
+
+### Live Order Tracking
+- Rider registration and availability
+- Rider location updates
+- Live order status and location tracking
 
 ## Technology Stack
-- Java 21 and Spring Boot
-- React 19 and Vite
-- PostgreSQL 16
-- Redis 7
-- Leaflet and OpenStreetMap
-- Recharts
 
-## Features
-- Customer and tiffin plan management
-- Subscription management
-- Kitchen and delivery operations
-- Payment management
-- Order creation and status updates
-- Rider registration and location updates
-- Live order tracking
-- Dispatch and rider offers
-- Dashboard summaries and reports
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, Vite, JavaScript |
+| UI & Charts | CSS, Lucide React, Recharts |
+| Backend | Java 21, Spring Boot |
+| Database | PostgreSQL 16 |
+| Cache | Redis 7 |
+| Maps | Leaflet, OpenStreetMap |
+| API Documentation | Swagger / OpenAPI |
+| Development | Git, GitHub, Docker |
+
+## Architecture
+
+```text
+React Admin Dashboard
+        |
+        | HTTP / REST API
+        v
+Spring Boot Backend
+   |             |
+   v             v
+PostgreSQL      Redis
+        |
+        v
+Order, Kitchen, Delivery
+and Rider Tracking APIs
+```
 
 ## Project Structure
-- `tomato-live/` - Spring Boot backend
-- `tomato-live-frontend/` - React frontend
 
-## Local Development
-1. Start PostgreSQL and Redis using Docker Compose from the `tomato-live` backend folder.
-2. Configure backend environment variables using `.env.example` as a reference. Do not commit real secrets.
-3. Run the backend with Maven from `tomato-live/`.
-4. In `tomato-live-frontend/`, set `VITE_API_URL=http://localhost:8080` in a local `.env` file, then run `npm install` and `npm run dev`.
+```text
+tomato-live/
+├── tomato-live/             # Spring Boot backend
+│   ├── src/
+│   ├── compose.yaml
+│   └── pom.xml
+├── tomato-live-frontend/    # React + Vite frontend
+│   ├── src/
+│   ├── public/
+│   └── package.json
+├── .env.example
+├── .gitignore
+├── ARCHITECTURE.md
+└── README.md
+```
 
-- Backend: http://localhost:8080
-- Frontend: http://localhost:5173
-- Swagger: http://localhost:8080/swagger-ui/index.html
+## Run Locally
 
-The frontend API URL is configurable with the Vite variable `VITE_API_URL`. Set it to the deployed backend URL when hosting the frontend.
+### Prerequisites
+- Java 21
+- Node.js and npm
+- Docker Desktop
+- Git
 
-## Security Notice
-JWT registration and login endpoints are implemented, and passwords are hashed with BCrypt. However, the current application still permits the business API routes without requiring a JWT. Do not expose this build to real customer data or production traffic until API authorization and role-based access controls are implemented and tested. Configure secrets through the hosting provider's environment settings; never commit them.
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sivaprasadsagili/tomato-live.git
+cd tomato-live
+```
+
+### 2. Configure environment variables
+
+Use `.env.example` as a reference. Set the required backend environment variables in your local environment. Do not commit real passwords, JWT secrets, or webhook secrets.
+
+### 3. Start PostgreSQL and Redis
+
+From the backend directory:
+
+```bash
+cd tomato-live
+docker compose up -d
+```
+
+### 4. Start the backend
+
+From `tomato-live/`:
+
+```bash
+./mvnw spring-boot:run
+```
+
+On Windows PowerShell:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Backend: `http://localhost:8080`  
+Swagger UI: `http://localhost:8080/swagger-ui/index.html`
+
+### 5. Start the frontend
+
+Open another terminal:
+
+```bash
+cd tomato-live-frontend
+npm install
+```
+
+Create a local `.env` file in the frontend directory:
+
+```env
+VITE_API_URL=http://localhost:8080
+```
+
+Then run:
+
+```bash
+npm run dev
+```
+
+Frontend: `http://localhost:5173`
+
+## Configuration
+
+The frontend API address is configured with `VITE_API_URL`. For deployment, set it to the public backend URL.
+
+Configure database credentials, JWT secrets, webhook secrets, and the allowed frontend origin using environment variables in your hosting provider. Never commit production secrets.
+
+## Security Status
+
+JWT registration and login endpoints are implemented, and passwords are hashed using BCrypt. However, business API routes are not yet fully protected by mandatory JWT authorization and role-based access control.
+
+**This project is a development/demo build, not production-ready.** Do not use real customer or payment data until API authorization, access control, input validation, and deployment security have been implemented and tested.
 
 ## Deployment Status
-Deployment is not yet configured. A public demo requires hosting the React frontend, Spring Boot backend, PostgreSQL, and Redis, then setting `VITE_API_URL` and `APP_CORS_ALLOWED_ORIGIN` to the deployed URLs. Free hosting tiers may sleep or impose storage and usage limits.
+
+The application has not yet been deployed publicly. A live demo link will be published here after deployment and end-to-end verification. Free hosting providers may have sleep, usage, and storage limitations.
+
+## Author
+
+**Siva Prasad Sagili**
+
+## Repository
+
+[GitHub – Tomato Live](https://github.com/sivaprasadsagili/tomato-live)
