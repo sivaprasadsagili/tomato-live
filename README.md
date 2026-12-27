@@ -1,4 +1,4 @@
-﻿# Tomato Live
+# Tomato Live
 
 A full-stack food delivery and tiffin management application.
 
@@ -22,20 +22,23 @@ A full-stack food delivery and tiffin management application.
 - Dashboard summaries and reports
 
 ## Project Structure
-- tomato-live/ - Spring Boot backend
-- tomato-live-frontend/ - React frontend
+- `tomato-live/` - Spring Boot backend
+- `tomato-live-frontend/` - React frontend
 
 ## Local Development
-Start PostgreSQL and Redis using Docker Compose.
-Run the backend with Maven from the tomato-live folder.
-Run the frontend using npm run dev from tomato-live-frontend.
+1. Start PostgreSQL and Redis using Docker Compose from the `tomato-live` backend folder.
+2. Configure backend environment variables using `.env.example` as a reference. Do not commit real secrets.
+3. Run the backend with Maven from `tomato-live/`.
+4. In `tomato-live-frontend/`, set `VITE_API_URL=http://localhost:8080` in a local `.env` file, then run `npm install` and `npm run dev`.
 
-Backend: http://localhost:8080
-Frontend: http://localhost:5173
-Swagger: http://localhost:8080/swagger-ui/index.html
+- Backend: http://localhost:8080
+- Frontend: http://localhost:5173
+- Swagger: http://localhost:8080/swagger-ui/index.html
+
+The frontend API URL is configurable with the Vite variable `VITE_API_URL`. Set it to the deployed backend URL when hosting the frontend.
 
 ## Security Notice
-The current development configuration permits API requests without authentication. JWT registration and login are implemented, but API-wide authorization is not enabled. Use test data only.
+JWT registration and login endpoints are implemented, and passwords are hashed with BCrypt. However, the current application still permits the business API routes without requiring a JWT. Do not expose this build to real customer data or production traffic until API authorization and role-based access controls are implemented and tested. Configure secrets through the hosting provider's environment settings; never commit them.
 
-## Status
-Local development demonstration. Public deployment is not yet configured.
+## Deployment Status
+Deployment is not yet configured. A public demo requires hosting the React frontend, Spring Boot backend, PostgreSQL, and Redis, then setting `VITE_API_URL` and `APP_CORS_ALLOWED_ORIGIN` to the deployed URLs. Free hosting tiers may sleep or impose storage and usage limits.
